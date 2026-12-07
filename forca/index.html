@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/forca/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!--
+    The game runs in #jogo, not over the whole page, so the page can also
+    hold the text below it. Flutter adds this tag itself only when it takes
+    the whole page.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Forca, o jogo da forca em português e inglês, com níveis e dicas.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Forca">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Forca</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    The size of each AdSense unit (AdSenseAds.sizes). AdSense takes the
+    exact size of a unit from a class in a style block of the page, not
+    from an external stylesheet.
+  -->
+  <style>
+    .forca-ad-320x50 { width: 320px; height: 50px; }
+    .forca-ad-300x50 { width: 300px; height: 50px; }
+    .forca-ad-160x600 { width: 160px; height: 600px; }
+    .forca-ad-300x250 { width: 300px; height: 250px; }
+
+    /*
+      A unit AdSense has no ad for: hidden at once, so the page never shows
+      an empty box. The game then takes its space back (AdFrame).
+    */
+    ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+  </style>
+
+  <!--
+    The game fills the window, and the text about it comes below. The
+    colors are the game's own (lib/ui/theme.dart), in light and dark.
+  -->
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff8f6;
+      --text: #241915;
+      --muted: #57423b;
+      --accent: #9e3e10;
+      --border: #ddc0b6;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1b110d;
+        --text: #f3ded7;
+        --muted: #ddc0b6;
+        --accent: #ffb599;
+        --border: #57423b;
+      }
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    #jogo {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    #sobre {
+      box-sizing: border-box;
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 32px 16px 40px;
+      border-top: 1px solid var(--border);
+      font: 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    #sobre h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    #sobre h2 {
+      margin: 28px 0 8px;
+      font-size: 1.2rem;
+    }
+
+    #sobre p {
+      margin: 0 0 12px;
+    }
+
+    #sobre a {
+      color: var(--accent);
+    }
+
+    #sobre footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+  <meta name="google-adsense-account" content="ca-pub-9574134424764101">
+</head>
+<body>
+  <!-- flutter_bootstrap.js puts the game here. -->
+  <div id="jogo"></div>
+
+  <!--
+    What the game is, for the people who scroll past it on a computer and
+    for Google: the game draws its text on a canvas, which AdSense can't
+    read, and without text on the page AdSense finds no ads that fit it.
+    Keep it true to the game, in sync with site/forca/como-jogar/, and
+    visible: text that only Google sees is against its rules.
+  -->
+  <main id="sobre" lang="pt-BR">
+    <h1>Forca: o jogo da forca em português e inglês</h1>
+    <p>Adivinhe a palavra secreta, letra por letra, antes que o boneco da forca fique completo. É grátis e sem cadastro, no celular, no tablet e no computador.</p>
+
+    <h2>Como jogar</h2>
+    <p>Escolha uma categoria, ou todas misturadas, e toque em Jogar. Cada letra certa aparece em todas as posições da palavra, e cada letra errada desenha mais uma parte do boneco. Você vence quando completa a palavra e perde no sexto erro. No computador, você também pode digitar as letras no teclado.</p>
+
+    <h2>Níveis e dicas</h2>
+    <p>Você começa no nível 1 e sobe um nível a cada vitória. Se perder, volta ao nível 1. Em níveis mais altos, as palavras têm letras menos comuns, que são mais difíceis de adivinhar. A dica revela a letra escondida mais difícil e não conta como erro. No navegador, você tem 5 dicas, que voltam a 5 uma vez por dia.</p>
+
+    <h2>Oito categorias</h2>
+    <p>São cerca de 700 palavras em português e outras 700 em inglês: animais, frutas, países, profissões, objetos, esportes, comidas e natureza. Você não precisa se preocupar com acentos: a letra A vale para Á, Â, Ã e À, e a letra C vale para Ç.</p>
+
+    <p><a href="/forca/como-jogar/">Regras completas e estratégias</a> · <a href="/forca/en/how-to-play/" hreflang="en" lang="en">How to play, in English</a></p>
+
+    <footer>
+      <p>Forca, um jogo da data4hub. Contato: <a href="mailto:data4hub@gmail.com">data4hub@gmail.com</a>. <a href="/forca/privacidade/">Política de privacidade</a>.</p>
+    </footer>
+  </main>
+
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
